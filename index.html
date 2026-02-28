@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Invoice System</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background: white;
+        }
+
+        h2 {
+            text-align: center;
+            font-size: 60px;
+            border: 1px solid black;
+            padding: 10px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px;
+            
+        }
+
+        .input-section input {
+            padding: 8px;
+            margin: 5px;
+            width: 180px;
+        }
+
+        button {
+            padding: 8px 15px;
+            margin: 5px;
+            cursor: pointer;
+            border: none;
+            border-radius: 4px;
+        }
+
+        .add-btn { background: green; color: white; }
+        .reset-btn { background: red; color: white; }
+        .print-btn { background: blue; color: white; }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th, td {
+            border: 1px solid #ccc;
+            padding: 8px;
+            text-align: center;
+            font-size: 20px;
+            /* border-radius: 10px; */
+        }
+
+        th {
+            background: #f2f2f2;
+        }
+
+        .totals {
+            text-align: right;
+            margin-top: 20px;
+        }
+
+        @media(max-width:768px){
+            .input-section input {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2 class="border border-danger">Invoice Generator</h2>
+
+    <div class="input-section">
+        <input type="text" id="itemName" placeholder="Item Name">
+        <input type="number" id="quantity" placeholder="Quantity">
+        <input type="number" id="price" placeholder="Price per Unit">
+        <input type="number" id="discount" placeholder="Discount % (optional)">
+        <button class="add-btn" onclick="addItem()">Add Item</button>
+    </div>
+
+ 
+    <table id="invoiceTable">
+        <thead>
+            <tr>
+                <th>Item</th>
+                <th>Qty</th>
+                <th>Price</th>
+                <th>Discount %</th>
+                <th>Total</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody></tbody>
+    </table>
+
+    <div class="totals">
+        <p>Subtotal: ₹ <span id="subtotal">0</span></p>
+        <p>Total Discount: ₹ <span id="totalDiscount">0</span></p>
+        <p>GST (18%): ₹ <span id="tax">0</span></p>
+        <h3>Grand Total: ₹ <span id="grandTotal">0</span></h3>
+    </div>
+
+    <button class="reset-btn" onclick="resetInvoice()">Reset</button>
+    <button class="print-btn" onclick="window.print()">Print</button>
+
+</div>
+<script src="script.js"></script>
+
+</body>
+</html>
